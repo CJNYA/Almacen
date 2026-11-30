@@ -504,3 +504,40 @@ select:disabled{
   background:#7D3C98;
   color:white;
 }
+
+/* =====================================================
+   FORZAR DISEÑO MÓVIL EN ESTA APLICACIÓN
+===================================================== */
+
+html.forzar-movil #topbar {
+    justify-content: center;
+}
+
+html.forzar-movil #topbar button {
+    flex: 1 1 45%;
+}
+
+html.forzar-movil #mainView {
+    flex-direction: column;
+}
+
+html.forzar-movil #panel {
+    width: 100%;
+    height: 45%;
+    border-right: none;
+    border-bottom: 1px solid #ccc;
+}
+
+html.forzar-movil #gridWrapper {
+    height: 55%;
+}
+
+html.forzar-movil #grid {
+    grid-template-columns: repeat(36, 40px);
+    grid-template-rows: repeat(24, 40px);
+}
+
+html.forzar-movil button {
+    font-size: 12px;
+    padding: 8px;
+}

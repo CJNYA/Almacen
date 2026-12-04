@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GESTIÓN ALMACÉN BODEGA</title>
 
-  <script>
+<script>
 (function () {
+
     const esMovil =
-        navigator.maxTouchPoints > 0 &&
-        Math.min(screen.width, screen.height) <= 900;
+        /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        navigator.maxTouchPoints > 0;
 
     if (esMovil) {
+
         document.documentElement.classList.add("forzar-movil");
 
         const viewport = document.querySelector('meta[name="viewport"]');
@@ -22,7 +24,9 @@
                 "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
             );
         }
+
     }
+
 })();
 </script>
   <link rel="stylesheet" href="styles.css">

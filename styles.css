@@ -509,6 +509,13 @@ select:disabled{
    FORZAR DISEÑO MÓVIL EN ESTA APLICACIÓN
 ===================================================== */
 
+html.forzar-movil,
+html.forzar-movil body {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
 html.forzar-movil #topbar {
     justify-content: center;
 }
@@ -518,18 +525,24 @@ html.forzar-movil #topbar button {
 }
 
 html.forzar-movil #mainView {
+    display: flex;
     flex-direction: column;
+    width: 100%;
+    height: calc(100dvh - 60px);
 }
 
 html.forzar-movil #panel {
     width: 100%;
     height: 45%;
+    flex: 0 0 45%;
     border-right: none;
     border-bottom: 1px solid #ccc;
 }
 
 html.forzar-movil #gridWrapper {
+    width: 100%;
     height: 55%;
+    flex: 0 0 55%;
 }
 
 html.forzar-movil #grid {

@@ -76,6 +76,8 @@ const btnCancelEdit =
 
 let editingCell = null;
 
+let ultimoToque = 0;
+
 /* ========================= */
 /* COLORS */
 /* ========================= */
@@ -318,54 +320,28 @@ function createGrid(){
 
       });
 
-      cell.addEventListener("dblclick", ()=>{
+      cell.addEventListener("touchend", (e) => {
 
-  const key = `${r}-${c}`;
+    const ahora = Date.now();
 
-  const data = gridData[key];
+    if (ahora - ultimoToque < 350) {
 
-  if(!data) return;
+        e.preventDefault();
 
-  if(data.type !== "stock") return;
+        abrirEditor(r, c);
 
-  editingCell = data;
+        ultimoToque = 0;
 
-  editMarca.value =
-    data.marca;
+    } else {
 
-  editAnada.value =
-    data.anada;
+        ultimoToque = ahora;
 
-  editCapacidad.value =
-    data.capacidad;
+    }
 
-  editEstado.value =
-    data.estado || "Etiquetado";
+}, { passive: false });
 
-  editTipoPalet.value =
-    data.tipoPalet || "Europeo";
-
-  editOferta.value =
-    data.oferta || "";
-
-  editUnidades.value =
-    data.overrideUnits ?? data.unidades;
-
-  editPalets.value =
-    data.overridePalets ?? data.palets;
-
-  if(editMarca.value === "Ofertas"){
-
-    editOfertaBox.style.display = "block";
-
-  }else{
-
-    editOfertaBox.style.display = "none";
-
-  }
-
-  editModal.classList.remove("hidden");
-
+      cell.addEventListener("dblclick", () => {
+    abrirEditor(r, c);
 });
 
       /* DRAG */
@@ -390,6 +366,35 @@ function createGrid(){
 
   }
 
+}
+
+function abrirEditor(r, c) {
+
+    const key = `${r}-${c}`;
+    const data = gridData[key];
+
+    if (!data) return;
+    if (data.type !== "stock") return;
+
+    editingCell = data;
+
+    editMarca.value = data.marca;
+    editAnada.value = data.anada;
+    editCapacidad.value = data.capacidad;
+    editEstado.value = data.estado || "Etiquetado";
+    editTipoPalet.value = data.tipoPalet || "Europeo";
+    editOferta.value = data.oferta || "";
+
+    editUnidades.value = data.overrideUnits ?? data.unidades;
+    editPalets.value = data.overridePalets ?? data.palets;
+
+    if (editMarca.value === "Ofertas") {
+        editOfertaBox.style.display = "block";
+    } else {
+        editOfertaBox.style.display = "none";
+    }
+
+    editModal.classList.remove("hidden");
 }
 
 /* ========================= */

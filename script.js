@@ -259,6 +259,14 @@ if(!paletteData[id]){
     2+2+2
   </option>
 
+  <option value="2P+2A+2M">
+  2P+2A+2M
+</option>
+
+<option value="2P+2A+2EP">
+  2P+2A+2EP
+</option>
+
   <option value="maletin mixto">
     Maletín Mixto
   </option>
@@ -846,6 +854,18 @@ if(item.oferta){
       ["Madremia",2],
       ["24 Mozas",2]
     ],
+
+    "2P+2A+2M":[
+  ["Platón",2],
+  ["Abracadabra",2],
+  ["Madremia",2]
+],
+
+"2P+2A+2EP":[
+  ["Platón",2],
+  ["Abracadabra",2],
+  ["El Principito",2]
+],
 
     "maletin mixto":[
       ["Abracadabra",2],

@@ -62,6 +62,12 @@ const editOferta =
 const editOfertaBox =
   document.getElementById("editOfertaBox");
 
+  const editOfertaAnadas =
+  document.getElementById("editOfertaAnadas");
+
+const editDatosNormales =
+  document.getElementById("editDatosNormales");
+
 const editUnidades =
   document.getElementById("editUnidades");
 
@@ -93,6 +99,109 @@ const colorGroups = {
   green:["#196F3D","#58D68D"],
   pink:["#912a5c"]
 };
+
+/* ========================= */
+/* TIPOS DE OFERTAS */
+/* ========================= */
+
+const OFERTAS = {
+
+  "6+6": [
+    ["24 Mozas", 6],
+    ["Madremia", 6]
+  ],
+
+  "4+4+4": [
+    ["Abracadabra", 4],
+    ["Madremia", 4],
+    ["24 Mozas", 4]
+  ],
+
+  "3+3+3+3": [
+    ["Abracadabra", 3],
+    ["Madremia", 3],
+    ["24 Mozas", 3],
+    ["Loquillo Tinto", 3]
+  ],
+
+  "2+2+2": [
+    ["Abracadabra", 2],
+    ["Madremia", 2],
+    ["24 Mozas", 2]
+  ],
+
+  "2P+2A+2M": [
+    ["Platón", 2],
+    ["Abracadabra", 2],
+    ["Madremia", 2]
+  ],
+
+  "2P+2A+2EP": [
+    ["Platón", 2],
+    ["Abracadabra", 2],
+    ["El Principito", 2]
+  ],
+
+  "maletin mixto": [
+    ["Abracadabra", 2],
+    ["Madremia", 2],
+    ["24 Mozas", 2]
+  ],
+
+  "estuche mixto": [
+    ["Abracadabra", 1],
+    ["Madremia", 1],
+    ["24 Mozas", 1]
+  ]
+
+};
+
+/* ========================= */
+/* TABLA DE AÑADAS DE OFERTAS */
+/* ========================= */
+
+function renderOfferYearInputs(container, oferta, anadas = {}, onChange = () => {}) {
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const vinos = OFERTAS[oferta] || [];
+
+  if (!vinos.length) return;
+
+  const titulo = document.createElement("div");
+  titulo.textContent = "AÑADAS DE LOS VINOS";
+  titulo.style.fontWeight = "bold";
+  titulo.style.marginTop = "8px";
+
+  container.appendChild(titulo);
+
+  vinos.forEach(([marca]) => {
+
+    const row = document.createElement("div");
+    row.className = "offerYearRow";
+
+    const label = document.createElement("label");
+    label.textContent = marca;
+
+    const input = document.createElement("input");
+    input.type = "number";
+    input.placeholder = "Añada";
+    input.value = anadas[marca] || "";
+
+    input.addEventListener("input", () => {
+      onChange(marca, input.value);
+    });
+
+    row.appendChild(label);
+    row.appendChild(input);
+
+    container.appendChild(row);
+
+  });
+
+}
 
 /* ========================= */
 /* CREATE PALETTE */
@@ -154,7 +263,27 @@ if(!paletteData[id]){
       const inputs = document.createElement("div");
       inputs.className = "paletteInputs";
 
-      inputs.innerHTML = `
+      const esOferta = color === "#912a5c";
+
+const opcionesOfertas = Object.keys(OFERTAS)
+  .map(oferta =>
+    `<option value="${oferta}"
+      ${paletteData[id].oferta === oferta ? "selected" : ""}>
+      ${oferta}
+    </option>`
+  )
+  .join("");
+
+     inputs.innerHTML = `
+
+${esOferta ? `
+
+<select data-field="oferta">
+  <option value="">Seleccionar oferta</option>
+  ${opcionesOfertas}
+</select>
+
+` : `
 
 <select data-field="marca">
   <option ${paletteData[id].marca==="Platón"?"selected":""}>Platón</option>
@@ -165,135 +294,113 @@ if(!paletteData[id]){
   <option ${paletteData[id].marca==="Loquillo Verdejo"?"selected":""}>Loquillo Verdejo</option>
   <option ${paletteData[id].marca==="El Principito"?"selected":""}>El Principito</option>
   <option ${paletteData[id].marca==="Encomienda"?"selected":""}>Encomienda</option>
-  <option ${paletteData[id].marca==="Ofertas"?"selected":""}>Ofertas</option>
 </select>
 
 <input
   type="number"
   placeholder="Añada"
   data-field="anada"
-  value="${paletteData[id].anada}"
+  value="${paletteData[id].anada || ""}"
 >
 
-<input
-  type="number"
-  placeholder="Unidades"
+`}
+
+<input type="number" placeholder="Unidades"
   data-field="unidades"
-  value="${paletteData[id].unidades}"
->
+  value="${paletteData[id].unidades}">
 
-<input
-  type="number"
-  placeholder="Palets"
+<input type="number" placeholder="Palets"
   data-field="palets"
-  value="${paletteData[id].palets}"
->
+  value="${paletteData[id].palets}">
 
 <select data-field="capacidad">
-  <option value="1.5"
-    ${paletteData[id].capacidad=="1.5"?"selected":""}>
-    1.5L
-  </option>
+  <option value="1.5" ${paletteData[id].capacidad=="1.5"?"selected":""}>1.5L</option>
+  <option value="0.75" ${paletteData[id].capacidad=="0.75"?"selected":""}>0.75L</option>
+  <option value="0.5" ${paletteData[id].capacidad=="0.5"?"selected":""}>0.5L</option>
+</select>
 
-  <option value="0.75"
-    ${paletteData[id].capacidad=="0.75"?"selected":""}>
-    0.75L
-  </option>
-
-  <option value="0.5"
-    ${paletteData[id].capacidad=="0.5"?"selected":""}>
-    0.5L
-  </option>
-
-  </select>
-
-  <select data-field="tipoPalet">
-
-  <option value="Europeo"
-    ${paletteData[id].tipoPalet==="Europeo"?"selected":""}>
-    Europeo
-  </option>
-
-  <option value="Americano"
-    ${paletteData[id].tipoPalet==="Americano"?"selected":""}>
-    Americano
-  </option>
-
+<select data-field="tipoPalet">
+  <option value="Europeo" ${paletteData[id].tipoPalet==="Europeo"?"selected":""}>Europeo</option>
+  <option value="Americano" ${paletteData[id].tipoPalet==="Americano"?"selected":""}>Americano</option>
 </select>
 
 <select data-field="estado">
-
-  <option value="Etiquetado"
-    ${paletteData[id].estado==="Etiquetado"?"selected":""}>
-    Etiquetado
-  </option>
-
-  <option value="Sin Etiquetar"
-    ${paletteData[id].estado==="Sin Etiquetar"?"selected":""}>
-    Sin Etiquetar
-  </option>
-
+  <option value="Etiquetado" ${paletteData[id].estado==="Etiquetado"?"selected":""}>Etiquetado</option>
+  <option value="Sin Etiquetar" ${paletteData[id].estado==="Sin Etiquetar"?"selected":""}>Sin Etiquetar</option>
 </select>
 
- ${color === "#912a5c" ? `
-
-<select data-field="oferta">
-
-  <option value="">
-    Ofertas
-  </option>
-
-  <option value="6+6">
-    6+6
-  </option>
-
-  <option value="4+4+4">
-    4+4+4
-  </option>
-
-  <option value="3+3+3+3">
-    3+3+3+3
-  </option>
-
-  <option value="2+2+2">
-    2+2+2
-  </option>
-
-  <option value="2P+2A+2M">
-  2P+2A+2M
-</option>
-
-<option value="2P+2A+2EP">
-  2P+2A+2EP
-</option>
-
-  <option value="maletin mixto">
-    Maletín Mixto
-  </option>
-
-  <option value="estuche mixto">
-    Estuche Mixto
-  </option>
-
-</select>
-
+${esOferta ? `
+<div class="offerYears" data-offer-years></div>
 ` : ""}
+
 `;
 
       inputs.querySelectorAll("input, select")
-      .forEach(el=>{
+.forEach(el => {
 
-        el.addEventListener("input", ()=>{
+  el.addEventListener("input", () => {
 
-          paletteData[id][el.dataset.field] =
-            el.value;
+    const field = el.dataset.field;
+
+    paletteData[id][field] = el.value;
+
+    if (field === "oferta") {
+
+      paletteData[id].marca = "Ofertas";
+
+      const yearsBox =
+        inputs.querySelector("[data-offer-years]");
+
+      if (!paletteData[id].ofertaAnadas) {
+        paletteData[id].ofertaAnadas = {};
+      }
+
+      renderOfferYearInputs(
+        yearsBox,
+        el.value,
+        paletteData[id].ofertaAnadas,
+        (marca, anada) => {
+
+          paletteData[id].ofertaAnadas[marca] = anada;
 
           updateTotals();
           saveData();
 
-        });
+        }
+      );
 
-      });
+    }
+
+    updateTotals();
+    saveData();
+
+  });
+
+});
+
+if (esOferta && paletteData[id].oferta) {
+
+  paletteData[id].marca = "Ofertas";
+
+  if (!paletteData[id].ofertaAnadas) {
+    paletteData[id].ofertaAnadas = {};
+  }
+
+  renderOfferYearInputs(
+    inputs.querySelector("[data-offer-years]"),
+    paletteData[id].oferta,
+    paletteData[id].ofertaAnadas,
+    (marca, anada) => {
+
+      paletteData[id].ofertaAnadas[marca] = anada;
+
+      updateTotals();
+      saveData();
+
+    }
+  );
+
+}
 
       row.appendChild(square);
       row.appendChild(inputs);
@@ -387,7 +494,7 @@ function abrirEditor(r, c) {
     editingCell = data;
 
     editMarca.value = data.marca;
-    editAnada.value = data.anada;
+    editAnada.value = data.anada || "";
     editCapacidad.value = data.capacidad;
     editEstado.value = data.estado || "Etiquetado";
     editTipoPalet.value = data.tipoPalet || "Europeo";
@@ -396,14 +503,57 @@ function abrirEditor(r, c) {
     editUnidades.value = data.overrideUnits ?? data.unidades;
     editPalets.value = data.overridePalets ?? data.palets;
 
-    if (editMarca.value === "Ofertas") {
+    const esOferta = data.marca === "Ofertas" && data.oferta;
+
+    if (esOferta) {
+
+        editDatosNormales.style.display = "none";
         editOfertaBox.style.display = "block";
+
+        renderOfferYearInputs(
+            editOfertaAnadas,
+            data.oferta,
+            data.ofertaAnadas || {},
+            (marca, anada) => {
+                if (!editingCell.ofertaAnadas) {
+                    editingCell.ofertaAnadas = {};
+                }
+
+                editingCell.ofertaAnadas[marca] = anada;
+            }
+        );
+
     } else {
+
+        editDatosNormales.style.display = "block";
         editOfertaBox.style.display = "none";
+        editOfertaAnadas.innerHTML = "";
+
     }
 
     editModal.classList.remove("hidden");
 }
+
+editOferta.addEventListener("change", () => {
+
+    if (!editingCell) return;
+
+    const oferta = editOferta.value;
+
+    if (!editingCell.ofertaAnadas) {
+        editingCell.ofertaAnadas = {};
+    }
+
+    renderOfferYearInputs(
+        editOfertaAnadas,
+        oferta,
+        editingCell.ofertaAnadas,
+        (marca, anada) => {
+            editingCell.ofertaAnadas[marca] = anada;
+        }
+    );
+
+});
 
 /* ========================= */
 /* EDITAR UBICACIÓN */
@@ -435,12 +585,6 @@ btnSaveEdit.addEventListener("click", ()=>{
 
   if(!editingCell) return;
 
-  editingCell.marca =
-    editMarca.value;
-
-  editingCell.anada =
-    editAnada.value;
-
   editingCell.capacidad =
     Number(editCapacidad.value);
 
@@ -450,21 +594,32 @@ btnSaveEdit.addEventListener("click", ()=>{
   editingCell.tipoPalet =
     editTipoPalet.value;
 
-  editingCell.oferta =
-    editOferta.value;
-
   editingCell.overrideUnits =
     Number(editUnidades.value);
 
   editingCell.overridePalets =
     Number(editPalets.value);
 
+  if (editingCell.marca === "Ofertas") {
+
+    editingCell.oferta = editOferta.value;
+
+    if (!editingCell.ofertaAnadas) {
+      editingCell.ofertaAnadas = {};
+    }
+
+  } else {
+
+    editingCell.marca = editMarca.value;
+    editingCell.anada = editAnada.value;
+    editingCell.oferta = "";
+
+  }
+
   editModal.classList.add("hidden");
 
   renderGrid();
-
   updateTotals();
-
   saveData();
 
 });
@@ -605,19 +760,24 @@ function applyDragged(r,c){
 
       const p = paletteData[draggedItem.id];
 
-      gridData[key] = {
-        type:"stock",
-        paletteId:draggedItem.id,
-        color:p.color,
-        marca:p.marca,
-        anada:p.anada,
-        unidades:Number(p.unidades),
-        palets:Number(p.palets),
-        capacidad:Number(p.capacidad),
-        tipoPalet:p.tipoPalet,
-        estado:p.estado,
-        oferta:p.oferta
-      };
+     gridData[key] = {
+  type:"stock",
+  paletteId:draggedItem.id,
+  color:p.color,
+  marca:p.marca,
+  anada:p.anada,
+  unidades:Number(p.unidades),
+  palets:Number(p.palets),
+  capacidad:Number(p.capacidad),
+  tipoPalet:p.tipoPalet,
+  estado:p.estado,
+  oferta:p.oferta,
+
+  // Guardar las añadas individuales de cada vino
+  ofertaAnadas: p.oferta
+    ? JSON.parse(JSON.stringify(p.ofertaAnadas || {}))
+    : {}
+};
 
     }
 
@@ -814,137 +974,85 @@ function updateTotals(){
   let grandPalets = 0;
   let grandLiters = 0;
 
-  Object.values(gridData)
-  .forEach(item=>{
+  Object.values(gridData).forEach(item => {
 
     if(item.type !== "stock") return;
 
+    const units = Number(
+      item.overrideUnits ?? item.unidades ?? 0
+    );
+
+    const palets = Number(
+      item.overridePalets ?? item.palets ?? 0
+    );
+
     /* ========================= */
-/* OFERTAS */
-/* ========================= */
+    /* OFERTAS */
+    /* ========================= */
 
-if(item.oferta){
+    if(item.oferta && OFERTAS[item.oferta]){
 
-  const units =
-    item.overrideUnits ||
-    item.unidades;
+      const vinos = OFERTAS[item.oferta];
 
-  const offers = {
+      const totalParts = vinos.reduce(
+        (suma, vino) => suma + vino[1],
+        0
+      );
 
-    "6+6":[
-      ["24 Mozas",6],
-      ["Madremia",6]
-    ],
+      vinos.forEach(([marca, cantidad]) => {
 
-    "4+4+4":[
-      ["Abracadabra",4],
-      ["Madremia",4],
-      ["24 Mozas",4]
-    ],
+        const unidadesVino =
+          (units / totalParts) * cantidad;
 
-    "3+3+3+3":[
-      ["Abracadabra",3],
-      ["Madremia",3],
-      ["24 Mozas",3],
-      ["Loquillo Tinto",3]
-    ],
+        const anadaVino =
+          (item.ofertaAnadas || {})[marca] || "";
 
-    "2+2+2":[
-      ["Abracadabra",2],
-      ["Madremia",2],
-      ["24 Mozas",2]
-    ],
+        const key = [
+          marca,
+          anadaVino,
+          item.capacidad,
+          item.estado
+        ].join("|");
 
-    "2P+2A+2M":[
-  ["Platón",2],
-  ["Abracadabra",2],
-  ["Madremia",2]
-],
+        if(!totals[key]){
 
-"2P+2A+2EP":[
-  ["Platón",2],
-  ["Abracadabra",2],
-  ["El Principito",2]
-],
+          totals[key] = {
+            marca,
+            anada: anadaVino,
+            capacidad: item.capacidad,
+            estado: item.estado,
+            unidades: 0,
+            palets: 0,
+            litros: 0
+          };
 
-    "maletin mixto":[
-      ["Abracadabra",2],
-      ["Madremia",2],
-      ["24 Mozas",2]
-    ],
+        }
 
-    "estuche mixto":[
-      ["Abracadabra",1],
-      ["Madremia",1],
-      ["24 Mozas",1]
-    ]
+        totals[key].unidades += unidadesVino;
 
-  };
+        // Repartir los palets proporcionalmente entre los vinos
+        totals[key].palets +=
+          (palets / totalParts) * cantidad;
 
-  const totalParts =
-    offers[item.oferta]
-    .reduce((a,b)=>a+b[1],0);
+        totals[key].litros +=
+          unidadesVino * Number(item.capacidad);
 
-  offers[item.oferta]
-  .forEach(([marca,mult])=>{
+        grandUnits += unidadesVino;
+        grandLiters +=
+          unidadesVino * Number(item.capacidad);
 
-    const key = [
-      marca,
-      item.anada,
-      item.capacidad,
-      item.estado
-    ].join("|");
+      });
 
-    if(!totals[key]){
+      // Los palets de la oferta se cuentan una sola vez
+      grandPalets += palets;
 
-      totals[key] = {
-
-        marca,
-        anada:item.anada,
-        capacidad:item.capacidad,
-        estado:item.estado,
-        unidades:0,
-        palets:0,
-        litros:0
-
-      };
+      return;
 
     }
 
-    const totalUnits =
-      (
-        Number(units) /
-        totalParts
-      ) * mult;
-
-    totals[key].unidades +=
-      totalUnits;
-
-    totals[key].palets +=
-      Number(item.palets || 0);
-
-    totals[key].litros +=
-      totalUnits *
-      Number(item.capacidad);
-
-    grandUnits += totalUnits;
-
-    grandPalets +=
-      Number(item.palets || 0);
-
-    grandLiters +=
-      totalUnits *
-      Number(item.capacidad);
-
-  });
-
-  return;
-
-}
-
-    const units =
-      item.overrideUnits ||
-      item.unidades;
+    /* ========================= */
+    /* PRODUCTOS NORMALES */
+    /* ========================= */
 
     const key = [
       item.marca,
@@ -956,132 +1064,81 @@ if(item.oferta){
     if(!totals[key]){
 
       totals[key] = {
-        marca:item.marca,
-        anada:item.anada,
-        capacidad:item.capacidad,
-        estado:item.estado,
-        unidades:0,
-        palets:0,
-        litros:0
+        marca: item.marca,
+        anada: item.anada,
+        capacidad: item.capacidad,
+        estado: item.estado,
+        unidades: 0,
+        palets: 0,
+        litros: 0
       };
 
     }
 
-    totals[key].unidades += Number(units);
-
-    const palets =
-  item.overridePalets ??
-  item.palets ??
-  0;
-
-totals[key].palets +=
-  Number(palets);
+    totals[key].unidades += units;
+    totals[key].palets += palets;
 
     totals[key].litros +=
-      Number(units) *
-      Number(item.capacidad);
+      units * Number(item.capacidad);
 
-    /* GRAND TOTALS */
-
-    grandUnits += Number(units);
-
-    grandPalets +=
-  Number(palets);
-
+    grandUnits += units;
+    grandPalets += palets;
     grandLiters +=
-      Number(units) *
-      Number(item.capacidad);
+      units * Number(item.capacidad);
 
   });
 
-totalsBody.innerHTML = "";
+  totalsBody.innerHTML = "";
 
-/* ORDEN DE MARCAS */
+  /* ORDEN DE MARCAS */
 
-const brandOrder = [
+  const brandOrder = [
+    "Platón",
+    "Abracadabra",
+    "Madremia",
+    "24 Mozas",
+    "Loquillo Tinto",
+    "Encomienda",
+    "El Principito",
+    "Loquillo Verdejo"
+  ];
 
-  "Platón",
+  const sortedTotals = Object.values(totals).sort((a,b)=>{
 
-  "Abracadabra",
+    const brandDiff =
+      brandOrder.indexOf(a.marca) -
+      brandOrder.indexOf(b.marca);
 
-  "Madremia",
+    if(brandDiff !== 0) return brandDiff;
 
-  "24 Mozas",
+    return Number(a.anada || 0) -
+           Number(b.anada || 0);
 
-  "Loquillo Tinto",
+  });
 
-  "Encomienda",
+  /* PINTAR TABLA */
 
-  "El Principito",
+  sortedTotals.forEach(t=>{
 
-  "Loquillo Verdejo"
+    const tr = document.createElement("tr");
 
-];
+    tr.innerHTML = `
+      <td>${t.marca}</td>
+      <td>${t.anada}</td>
+      <td>${t.capacidad}</td>
+      <td>${Number(t.unidades.toFixed(2))}</td>
+      <td>${t.estado}</td>
+      <td>${Number(t.palets.toFixed(2))}</td>
+      <td>${t.litros.toFixed(1)}</td>
+    `;
 
-/* ORDENAR */
+    totalsBody.appendChild(tr);
 
-const sortedTotals = Object.values(totals).sort((a,b)=>{
+  });
 
-  const brandDiff =
-
-    brandOrder.indexOf(a.marca)
-
-    -
-
-    brandOrder.indexOf(b.marca);
-
-  /* SI LA MARCA ES DISTINTA */
-
-  if(brandDiff !== 0){
-
-    return brandDiff;
-
-  }
-
-  /* SI LA MARCA ES IGUAL */
-
-  return Number(a.anada)
-
-    -
-
-    Number(b.anada);
-
-});
-
-/* PINTAR TABLA */
-
-sortedTotals.forEach(t=>{
-
-  const tr = document.createElement("tr");
-
-  tr.innerHTML = `
-
-    <td>${t.marca}</td>
-
-    <td>${t.anada}</td>
-
-    <td>${t.capacidad}</td>
-
-    <td>${t.unidades}</td>
-
-    <td>${t.estado}</td>
-
-    <td>${t.palets}</td>
-
-    <td>${t.litros.toFixed(1)}</td>
-
-  `;
-
-  totalsBody.appendChild(tr);
-
-});
-
-  /* ========================= */
   /* TOTAL GENERAL */
-  /* ========================= */
 
-  const totalRow =
-    document.createElement("tr");
+  const totalRow = document.createElement("tr");
 
   totalRow.innerHTML = `
     <td colspan="3">
@@ -1089,13 +1146,13 @@ sortedTotals.forEach(t=>{
     </td>
 
     <td>
-      <strong>${grandUnits}</strong>
+      <strong>${Number(grandUnits.toFixed(2))}</strong>
     </td>
 
     <td></td>
 
     <td>
-      <strong>${grandPalets}</strong>
+      <strong>${Number(grandPalets.toFixed(2))}</strong>
     </td>
 
     <td>
@@ -1325,6 +1382,16 @@ Object.entries(paletteData)
 
   pdf.setFontSize(7);
 
+if (p.oferta) {
+
+  pdf.text(
+    `Oferta: ${p.oferta}`,
+    20,
+    y
+  );
+
+} else {
+
   pdf.text(
     `Marca: ${p.marca}`,
     20,
@@ -1336,6 +1403,8 @@ Object.entries(paletteData)
     50,
     y
   );
+
+}
 
   pdf.text(
     `Unidades: ${p.unidades}`,
@@ -1368,13 +1437,24 @@ pdf.text(
 
   y += 7;
 
-  if(p.oferta){
+  if (p.oferta && OFERTAS[p.oferta]) {
 
-  pdf.text(
-    `Ofertas: ${p.oferta}`,
-    125,
-    y
-  );
+  y += 4;
+
+  OFERTAS[p.oferta].forEach(([marca]) => {
+
+    const anada =
+      (p.ofertaAnadas || {})[marca] || "-";
+
+    pdf.text(
+      `${marca}: ${anada}`,
+      25,
+      y
+    );
+
+    y += 4;
+
+  });
 
 }
 

@@ -178,7 +178,8 @@
 
   </section>
 
-  <!-- ========================= -->
+
+<!-- ========================= -->
 <!-- EDITAR UBICACIÓN -->
 <!-- ========================= -->
 
@@ -188,21 +189,25 @@
 
     <h2>EDITAR UBICACIÓN</h2>
 
-    <label>Marca</label>
-    <select id="editMarca"disabled>
-      <option>Platón</option>
-      <option>Abracadabra</option>
-      <option>Madremia</option>
-      <option>24 Mozas</option>
-      <option>Loquillo Tinto</option>
-      <option>Loquillo Verdejo</option>
-      <option>El Principito</option>
-      <option>Encomienda</option>
-      <option>Ofertas</option>
-    </select>
+    <div id="editDatosNormales">
 
-    <label>Añada</label>
-    <input id="editAnada" type="number">
+      <label>Marca</label>
+      <select id="editMarca" disabled>
+        <option>Platón</option>
+        <option>Abracadabra</option>
+        <option>Madremia</option>
+        <option>24 Mozas</option>
+        <option>Loquillo Tinto</option>
+        <option>Loquillo Verdejo</option>
+        <option>El Principito</option>
+        <option>Encomienda</option>
+        <option>Ofertas</option>
+      </select>
+
+      <label>Añada</label>
+      <input id="editAnada" type="number">
+
+    </div>
 
     <label>Capacidad</label>
     <select id="editCapacidad">
@@ -228,18 +233,18 @@
       <label>Oferta</label>
 
       <select id="editOferta">
-
         <option value="">-- Ninguna --</option>
-        <option>6+6</option>
-        <option>4+4+4</option>
-        <option>3+3+3+3</option>
-        <option>2+2+2</option>
-        <option>2P+2A+2M</option>
-        <option>2P+2A+2EP</option>
-        <option>maletin mixto</option>
-        <option>estuche mixto</option>
-
+        <option value="6+6">6+6</option>
+        <option value="4+4+4">4+4+4</option>
+        <option value="3+3+3+3">3+3+3+3</option>
+        <option value="2+2+2">2+2+2</option>
+        <option value="2P+2A+2M">2P+2A+2M</option>
+        <option value="2P+2A+2EP">2P+2A+2EP</option>
+        <option value="maletin mixto">Maletín Mixto</option>
+        <option value="estuche mixto">Estuche Mixto</option>
       </select>
+
+      <div id="editOfertaAnadas"></div>
 
     </div>
 
@@ -264,6 +269,7 @@
   </div>
 
 </div>
+
   
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>

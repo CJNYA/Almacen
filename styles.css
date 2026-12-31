@@ -554,3 +554,31 @@ html.forzar-movil button {
     font-size: 12px;
     padding: 8px;
 }
+
+/* AÑADAS INDIVIDUALES DE OFERTAS */
+
+.offerYears {
+  grid-column: 1 / -1;
+  background: white;
+  padding: 8px;
+  border-radius: 6px;
+  margin-top: 5px;
+}
+
+.offerYearRow {
+  display: grid;
+  grid-template-columns: 1fr 100px;
+  gap: 8px;
+  align-items: center;
+  margin-top: 5px;
+}
+
+.offerYearRow label {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.offerYearRow input {
+  width: 100%;
+  padding: 5px;
+}
